@@ -11,7 +11,7 @@ if ([string]::IsNullOrWhiteSpace($BuildDirectory)) {
     $BuildDirectory = Join-Path $Root "native\Navtool.RouterBridge\build"
 }
 if ([string]::IsNullOrWhiteSpace($RouterRevision)) {
-    $RouterRevision = "cd476a84ef3edea9582d77f21588a23af727e083"
+    $RouterRevision = "96327f3679b01294bf73f955f92e65e8688edb13"
 }
 $BuildDirectory = [IO.Path]::GetFullPath($BuildDirectory)
 if (-not $BuildDirectory.StartsWith($Root + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) {
