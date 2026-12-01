@@ -1,11 +1,11 @@
 # Router-lib 0.6 migration
 
 Navtool pins router-lib commit
-`cd476a84ef3edea9582d77f21588a23af727e083`. Its upstream project version is
+`96327f3679b01294bf73f955f92e65e8688edb13`. Its upstream project version is
 0.6.0, but this pin is a **development snapshot**, not a published v0.6 release.
 Changing a release override must not conceal which revision was actually linked.
-The fetched snapshot carries a small UTF-8 path compatibility patch for polar
-and GSHHG metadata/errors on Windows; build identity reports the patched source
+The snapshot includes the upstream UTF-8 path fix for polar and GSHHG
+metadata/errors on Windows; build identity reports the remaining patched source
 as dirty rather than claiming an untouched upstream tree. Source archives without
 their own Git root report unknown revision instead of inheriting Navtool's SHA.
 

@@ -492,8 +492,8 @@ void test_strategic(bool mirrored, bool island, bool diagnostics) {
 void test_unicode_asset_paths() {
     const auto directory = fixtures / std::filesystem::path{u8"assets-\u00e9-\u8239"};
     std::filesystem::create_directories(directory);
-    const auto polar_path = directory / "boat.csv";
-    const auto land_path = directory / "shoreline.b";
+    const auto polar_path = directory / std::filesystem::path{u8"boat-\u00e9.csv"};
+    const auto land_path = directory / std::filesystem::path{u8"shoreline-\u8239.b"};
     std::filesystem::copy_file(fixtures / "fast.csv", polar_path, std::filesystem::copy_options::overwrite_existing);
     std::filesystem::copy_file(fixtures / "island.b", land_path, std::filesystem::copy_options::overwrite_existing);
     auto utf8 = [](const std::filesystem::path& path) {
@@ -501,6 +501,8 @@ void test_unicode_asset_paths() {
         return std::string{reinterpret_cast<const char*>(bytes.data()), bytes.size()};
     };
     const std::string marker = "assets-\xc3\xa9-\xe8\x88\xb9";
+    const std::string polar_name = "boat-\xc3\xa9.csv";
+    const std::string land_name = "shoreline-\xe8\x88\xb9.b";
     Polar polar;
     auto po = sized<navtool_router_polar_options_v8>();
     po.format = 1;
@@ -508,6 +510,7 @@ void test_unicode_asset_paths() {
     Text polar_metadata;
     ok(navtool_router_polar_metadata_v8(polar.p, &polar_metadata.p, &polar_metadata.n), "Unicode polar metadata");
     check(polar_metadata.str().find(marker) != std::string::npos, "polar metadata lost UTF-8 path");
+    check(polar_metadata.str().find(polar_name) != std::string::npos, "polar metadata lost UTF-8 filename");
     auto lo = sized<navtool_router_land_options_v8>();
     lo.south_latitude_degrees = -.5; lo.west_longitude_degrees = -.5;
     lo.north_latitude_degrees = 1.5; lo.east_longitude_degrees = 1.5;
@@ -518,6 +521,7 @@ void test_unicode_asset_paths() {
     Text land_metadata;
     ok(navtool_router_land_metadata_v8(land.p, &land_metadata.p, &land_metadata.n), "Unicode GSHHG metadata");
     check(land_metadata.str().find(marker) != std::string::npos, "GSHHG metadata lost UTF-8 path");
+    check(land_metadata.str().find(land_name) != std::string::npos, "GSHHG metadata lost UTF-8 filename");
     Forecast forecast;
     auto fo = sized<navtool_router_forecast_options_v8>();
     ok(navtool_router_forecast_load_v8(utf8(fixtures / "constant.grib").c_str(), &fo, &forecast.p), "Unicode fixture forecast");
@@ -525,7 +529,10 @@ void test_unicode_asset_paths() {
     options.worker_count = 1;
     auto r = request(forecast, polar, options);
     r.land = land.p; r.land_maximum_subdivision_depth = 12;
-    check(calculate(r).find(marker) != std::string::npos, "route JSON lost UTF-8 asset path");
+    const auto route = calculate(r);
+    check(route.find(marker) != std::string::npos, "route JSON lost UTF-8 asset path");
+    check(route.find(polar_name) != std::string::npos, "route JSON lost UTF-8 polar filename");
+    check(route.find(land_name) != std::string::npos, "route JSON lost UTF-8 GSHHG filename");
     Polar missing;
     check(navtool_router_polar_load_v8(utf8(directory / "missing.pol").c_str(), &po, &missing.p) == 3,
         "missing Unicode polar not classified");
