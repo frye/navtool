@@ -530,6 +530,7 @@ void test_unicode_asset_paths() {
     auto r = request(forecast, polar, options);
     r.land = land.p; r.land_maximum_subdivision_depth = 12;
     const auto route = calculate(r);
+    check(route.find(marker) != std::string::npos, "route JSON lost UTF-8 asset path");
     check(route.find(polar_name) != std::string::npos, "route JSON lost UTF-8 polar filename");
     check(route.find(land_name) != std::string::npos, "route JSON lost UTF-8 GSHHG filename");
     Polar missing;
