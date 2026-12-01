@@ -155,11 +155,11 @@ distributable artifacts. For a custom bridge location, set
 `NAVTOOL_ROUTER_BRIDGE_PATH` to the shared library or its directory. Packaged
 applications discover their bridge under `runtimes/<RID>/native`. Native builds
 fetch and compile `router-lib` commit
-`cd476a84ef3edea9582d77f21588a23af727e083` by default. This is a **0.6.0
+`c0dfba41ff6ba5959e61471993d2cddc0f444760` by default. This is a **0.6.0
 development snapshot**, not a published v0.6 release. Set
 `SAILROUTE_SOURCE_DIR` to a local `router-lib` checkout when testing other
-revisions. The default build applies the documented UTF-8 compatibility and
-conservative coastal-pruning patches. Local source overrides must contain
+revisions. The pinned commit includes router-lib's UTF-8 asset-path fix, and
+the default build applies the documented conservative coastal-pruning patch. Local source overrides must contain
 equivalent changes; see [the patch manifest](native/Navtool.RouterBridge/patches/README.md).
 The default build also patches polar number parsing to use the pinned,
 header-only fast_float 8.2.10 library. This keeps locale-independent parsing
@@ -325,7 +325,7 @@ also be installed or packaged according to the target platform.
 | --- | --- |
 | `NAVTOOL_ROUTER_BRIDGE_PATH` | Native bridge file or directory |
 | `SAILROUTE_SOURCE_DIR` | Optional `router-lib` checkout override for native build/run scripts |
-| `NAVTOOL_ROUTER_LIB_RELEASE_TAG` | Immutable `router-lib` revision or release tag used when `SAILROUTE_SOURCE_DIR` is unset (default is `cd476a84ef3edea9582d77f21588a23af727e083`) |
+| `NAVTOOL_ROUTER_LIB_RELEASE_TAG` | Immutable `router-lib` revision or release tag used when `SAILROUTE_SOURCE_DIR` is unset (default is `c0dfba41ff6ba5959e61471993d2cddc0f444760`) |
 | `NAVTOOL_ROUTER_LIB_RELEASE_REPOSITORY` | `router-lib` Git repository used when `SAILROUTE_SOURCE_DIR` is unset |
 | `NAVTOOL_NATIVE_BUILD_DIR` | Optional native bridge build directory |
 | `NAVTOOL_APP_DATA_ROOT` | Application data root |

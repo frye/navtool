@@ -1,7 +1,7 @@
 # Native ABI 9 boundary
 
 The default router-lib revision is the immutable
-`cd476a84ef3edea9582d77f21588a23af727e083` **0.6.0 development snapshot**.
+`c0dfba41ff6ba5959e61471993d2cddc0f444760` **0.6.0 development snapshot**.
 The latest published release at adoption was v0.4.3. Ensembles are disabled;
 native land-data support is enabled. `navtool_router_build_info_v8` reports the
 resolved source, revision, version, dirty state, architecture and compiled

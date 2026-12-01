@@ -405,7 +405,7 @@ navtool_router_status_v1 navtool_router_build_info_v8(char** text, size_t* lengt
           << ",\"patch_set_sha256\":"
           << (std::string_view{NAVTOOL_ROUTER_PATCH_SET_SHA256}.empty() ? "null" : json_string(NAVTOOL_ROUTER_PATCH_SET_SHA256))
           << ",\"architecture\":" << json_string(NAVTOOL_ROUTER_BUILD_ARCH)
-          << ",\"development_snapshot\":" << (std::string_view{NAVTOOL_ROUTER_RESOLVED_REVISION} == "cd476a84ef3edea9582d77f21588a23af727e083" ? "true" : "null")
+          << ",\"development_snapshot\":" << (std::string_view{NAVTOOL_ROUTER_RESOLVED_REVISION} == "c0dfba41ff6ba5959e61471993d2cddc0f444760" ? "true" : "null")
           << ",\"capabilities\":" << navtool_router_bridge_capabilities_v1()
           << ",\"ensemble_enabled\":"
 #ifdef SAILROUTE_ENABLE_ENSEMBLE
