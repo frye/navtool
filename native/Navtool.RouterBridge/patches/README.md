@@ -1,17 +1,14 @@
 # router-lib build patches
 
 The native bridge pins the router-lib 0.6 development snapshot
-`cd476a84ef3edea9582d77f21588a23af727e083` and carries three patches:
-`0001-utf8-asset-paths.patch` preserves UTF-8 in polar/GSHHG source metadata and
-path-bearing errors on Windows. The upstream loaders otherwise convert paths
-through the active filesystem code page, violating the bridge's UTF-8 contract.
-This patch changes path text, not routing physics, and is a candidate for a
-separate upstream fix.
+`96327f3679b01294bf73f955f92e65e8688edb13` and carries two patches. The
+UTF-8 polar/GSHHG path fix is included in the pinned upstream revision rather
+than carried locally.
 
 `0002-conservative-coastal-pruning.patch` carries the conservative coastal
 implementation developed in local router-lib commit
-`e6a1d899fd6f72d878fd626b6528030b5c435dcc`. The cumulative patch is relative to
-the pinned snapshot, includes native regression tests and the upstream
+`e6a1d899fd6f72d878fd626b6528030b5c435dcc`. The cumulative patch is based on
+the preceding snapshot, includes native regression tests and the upstream
 `docs/coastal-pruning.md` API/proof documentation, and is not a published
 router-lib release. No remote push is required to build Navtool.
 

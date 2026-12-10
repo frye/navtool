@@ -75,7 +75,7 @@ that an accepted route crosses land or that the branch is still expanding.
 ## Current boundary
 
 Navtool pins router-lib development revision
-`cd476a84ef3edea9582d77f21588a23af727e083`; the bridge is ABI 8, final native JSON
+`96327f3679b01294bf73f955f92e65e8688edb13`; the bridge is ABI 8, final native JSON
 is `route_result_v2`, and saved plans use schema 6.
 
 `NativeConfiguredRouteEngine` passes frozen options, boat, forecast and selected
