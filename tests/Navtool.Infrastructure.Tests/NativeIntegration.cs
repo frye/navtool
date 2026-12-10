@@ -51,8 +51,13 @@ internal static class NativeIntegration
             if (!File.Exists(path) && !Directory.Exists(path))
                 throw new FileNotFoundException("Explicit native bridge path is missing.", path);
         }
-        try { return new NativeRouterBridge(); }
-        catch (NativeBridgeUnavailableException) when (!Required && string.IsNullOrWhiteSpace(configured)) { return null; }
+        return CreateBridge(() => new NativeRouterBridge(), !Required && string.IsNullOrWhiteSpace(configured));
+    }
+
+    internal static NativeRouterBridge? CreateBridge(Func<NativeRouterBridge> create, bool optional)
+    {
+        try { return create(); }
+        catch (Exception ex) when (optional && ex is (NativeBridgeUnavailableException or NotSupportedException)) { return null; }
     }
 
     internal static string Repository()

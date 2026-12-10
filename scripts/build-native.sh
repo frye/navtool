@@ -3,7 +3,7 @@ set -eu
 
 root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 build_dir=${NAVTOOL_NATIVE_BUILD_DIR:-"$root/native/Navtool.RouterBridge/build"}
-router_revision=${NAVTOOL_ROUTER_LIB_RELEASE_TAG:-"cd476a84ef3edea9582d77f21588a23af727e083"}
+router_revision=${NAVTOOL_ROUTER_LIB_RELEASE_TAG:-"f4d21e8b1b8746eb394d72a0b49cad7fb42f47a0"}
 case "$build_dir" in /*) ;; *) build_dir="$root/$build_dir" ;; esac
 case "$build_dir/" in
   "$root/"*) ;;

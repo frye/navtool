@@ -22,6 +22,33 @@ public sealed class NativeGribInspectorTests
         return NativeIntegration.Bridge();
     }
 
+    [Fact]
+    public void OptionalBridge_SkipsUnavailableAndIncompatibleLibraries()
+    {
+        Assert.Null(NativeIntegration.CreateBridge(
+            () => throw new NativeBridgeUnavailableException("Unavailable", new DllNotFoundException()),
+            optional: true));
+        Assert.Null(NativeIntegration.CreateBridge(
+            () => throw new NotSupportedException("Incompatible ABI"),
+            optional: true));
+    }
+
+    [Fact]
+    public void RequiredBridge_DoesNotSkipIncompatibleLibraries()
+    {
+        Assert.Throws<NotSupportedException>(() => NativeIntegration.CreateBridge(
+            () => throw new NotSupportedException("Incompatible ABI"),
+            optional: false));
+    }
+
+    [Fact]
+    public void OptionalBridge_DoesNotHideOtherErrors()
+    {
+        Assert.Throws<InvalidOperationException>(() => NativeIntegration.CreateBridge(
+            () => throw new InvalidOperationException("Unexpected failure"),
+            optional: true));
+    }
+
     // ---- INativeRoutingPreflight contract (NativeRouterBridge construction performs preflight) ----
 
     [Fact]

@@ -1,13 +1,12 @@
 # Router-lib 0.6 migration
 
 Navtool pins router-lib commit
-`cd476a84ef3edea9582d77f21588a23af727e083`. Its upstream project version is
-0.6.0, but this pin is a **development snapshot**, not a published v0.6 release.
+`f4d21e8b1b8746eb394d72a0b49cad7fb42f47a0`, the v0.6.1 release.
 Changing a release override must not conceal which revision was actually linked.
-The fetched snapshot carries a small UTF-8 path compatibility patch for polar
-and GSHHG metadata/errors on Windows; build identity reports the patched source
-as dirty rather than claiming an untouched upstream tree. Source archives without
-their own Git root report unknown revision instead of inheriting Navtool's SHA.
+The release includes the UTF-8 path fix for polar and GSHHG metadata/errors on
+Windows, coastal pruning and portable number parsing without local patches.
+Build identity reports the actual source state. Source archives without their own
+Git root report unknown revision instead of inheriting Navtool's SHA.
 
 Three versions describe different boundaries:
 
@@ -20,7 +19,7 @@ Three versions describe different boundaries:
 Retained older bridge exports preserve their binary layouts, not the numerical
 behavior, defaults, departure fallback, or serialized bytes of router-lib
 v0.4.3. The old solver comparison in the native patch notes is historical
-evidence, not a quality benchmark for this snapshot.
+evidence, not a quality benchmark for this release.
 
 ## Boats and cruising settings
 
@@ -207,8 +206,8 @@ calibrated probabilistic confidence interval.
 General, opt-in land-aware pruning is described in
 [the coastal pruning guide](coastal-route-pruning.md) and
 [router-lib requirements](router-lib-land-aware-pruning.md).
-It is carried as a patch over the pinned snapshot, not claimed as an upstream
-published release. It preserves potentially competitive detours using
+It is included in the pinned upstream v0.6.1 release. It preserves potentially
+competitive detours using
 conservative native bounds, not map clipping or a narrower destination-front
 display. Schema 6 plans migrate through schema 10 with pruning Off and unknown
 historical coastal audit.

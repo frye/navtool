@@ -198,7 +198,7 @@ public sealed class NativeRouterBridgeIntegrationTests
         // edge for overrunning the horizon, so the probe fell past the last
         // forecast step and aborted the whole search with OutsideForecast - before
         // a single progress snapshot was emitted, so it could not be softened here
-        // either. Patched in native/Navtool.RouterBridge/patches.
+        // either. Fixed upstream in router-lib v0.4.3.
         foreach (var searchAlgorithm in new[]
         {
             RouteLatticeSearchAlgorithm.AStar,
