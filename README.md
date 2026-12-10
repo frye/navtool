@@ -23,7 +23,7 @@ It targets macOS, Windows, and Linux.
 - Download NOAA GFS or ECMWF IFS 0.25-degree 10 m wind fields, or choose an
   existing GRIB through the operating system's native file picker.
 - Select an imported polar or explicitly labeled demo boat, then calculate with
-  the native `router-lib` 0.6 development snapshot and cruising-quality presets.
+  the native `router-lib` v0.6.1 release and cruising-quality presets.
 - Apply bundled Natural Earth land geometry by default, with an optional
   higher-detail OSM-derived service override.
 - Opt into conservative coastal pruning to stop expanding branches whose
@@ -155,16 +155,15 @@ distributable artifacts. For a custom bridge location, set
 `NAVTOOL_ROUTER_BRIDGE_PATH` to the shared library or its directory. Packaged
 applications discover their bridge under `runtimes/<RID>/native`. Native builds
 fetch and compile `router-lib` commit
-`96327f3679b01294bf73f955f92e65e8688edb13` by default. This is a **0.6.0
-development snapshot**, not a published v0.6 release. Set
+`f4d21e8b1b8746eb394d72a0b49cad7fb42f47a0` (v0.6.1) by default. Set
 `SAILROUTE_SOURCE_DIR` to a local `router-lib` checkout when testing other
-revisions. The default build includes the upstream UTF-8 path fix and applies
-the documented conservative coastal-pruning patch. Local source overrides must
-contain equivalent changes; see [the patch manifest](native/Navtool.RouterBridge/patches/README.md).
-The default build also patches polar number parsing to use the pinned,
-header-only fast_float 8.2.10 library. This keeps locale-independent parsing
-available on older Apple toolchains without requiring the macOS 26 runtime
-needed by Apple's floating-point `std::from_chars`.
+revisions. The release includes the UTF-8 path fix, conservative coastal
+pruning and portable polar number parsing; no local patches are applied. Local
+source overrides must contain equivalent changes; see
+[the patch manifest](native/Navtool.RouterBridge/patches/README.md).
+The upstream build uses header-only fast_float 8.2.10 for locale-independent
+parsing on older Apple toolchains, without requiring the macOS 26 runtime needed
+by Apple's floating-point `std::from_chars`.
 
 To build against a different immutable `router-lib` revision or release,
 configure CMake with an override before building:
@@ -325,7 +324,7 @@ also be installed or packaged according to the target platform.
 | --- | --- |
 | `NAVTOOL_ROUTER_BRIDGE_PATH` | Native bridge file or directory |
 | `SAILROUTE_SOURCE_DIR` | Optional `router-lib` checkout override for native build/run scripts |
-| `NAVTOOL_ROUTER_LIB_RELEASE_TAG` | Immutable `router-lib` revision or release tag used when `SAILROUTE_SOURCE_DIR` is unset (default is `96327f3679b01294bf73f955f92e65e8688edb13`) |
+| `NAVTOOL_ROUTER_LIB_RELEASE_TAG` | Immutable `router-lib` revision or release tag used when `SAILROUTE_SOURCE_DIR` is unset (default is `f4d21e8b1b8746eb394d72a0b49cad7fb42f47a0`, v0.6.1) |
 | `NAVTOOL_ROUTER_LIB_RELEASE_REPOSITORY` | `router-lib` Git repository used when `SAILROUTE_SOURCE_DIR` is unset |
 | `NAVTOOL_NATIVE_BUILD_DIR` | Optional native bridge build directory |
 | `NAVTOOL_APP_DATA_ROOT` | Application data root |

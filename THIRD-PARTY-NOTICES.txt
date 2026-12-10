@@ -32,7 +32,7 @@ https://www.soest.hawaii.edu/pwessel/gshhg/
 
 SOFTWARE
 
-fast_float 8.2.10
+fast_float 8.2.10 (router-lib build dependency)
 Copyright (c) 2021 The fast_float authors.
 License: MIT. See licenses/fast_float-MIT.txt.
 https://github.com/fastfloat/fast_float

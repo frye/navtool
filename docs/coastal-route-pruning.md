@@ -74,9 +74,9 @@ that an accepted route crosses land or that the branch is still expanding.
 
 ## Current boundary
 
-Navtool pins router-lib development revision
-`96327f3679b01294bf73f955f92e65e8688edb13`; the bridge is ABI 8, final native JSON
-is `route_result_v2`, and saved plans use schema 6.
+At the time of this original design, the bridge was ABI 8, final native JSON
+was `route_result_v2`, and saved plans used schema 6. Navtool now pins upstream
+router-lib v0.6.1 at `f4d21e8b1b8746eb394d72a0b49cad7fb42f47a0`.
 
 `NativeConfiguredRouteEngine` passes frozen options, boat, forecast and selected
 land source into the bridge. Default Natural Earth polygons enforce individual
