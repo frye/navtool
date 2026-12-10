@@ -16,7 +16,7 @@ set(
     "router-lib release repository used when SAILROUTE_SOURCE_DIR is unset")
 set(
     NAVTOOL_ROUTER_LIB_RELEASE_TAG
-    "cd476a84ef3edea9582d77f21588a23af727e083"
+    "96327f3679b01294bf73f955f92e65e8688edb13"
     CACHE STRING
     "Immutable router-lib revision used when SAILROUTE_SOURCE_DIR is unset")
 set(_navtool_router_effective_source_dir "")
@@ -25,7 +25,6 @@ set(NAVTOOL_ROUTER_PATCH_SCRIPT "${NAVTOOL_ROUTER_PATCH_DIR}/apply.cmake")
 # Optional fixes carried against the pinned router-lib revision. See
 # patches/README.md; drop entries once the release pin moves past them.
 set(NAVTOOL_ROUTER_LIB_PATCHES
-    0001-utf8-asset-paths.patch
     0002-conservative-coastal-pruning.patch
     0003-portable-number-parsing.patch)
 set(SAILROUTE_ENABLE_ENSEMBLE OFF CACHE BOOL "" FORCE)
