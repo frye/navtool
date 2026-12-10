@@ -16,7 +16,7 @@ concurrency:
 jobs:
   test:
     name: Run all unit tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       NAVTOOL_REQUIRE_NATIVE_TESTS: "1"
       NAVTOOL_ROUTER_BRIDGE_PATH: ${{ github.workspace }}/native/Navtool.RouterBridge/build/libnavtool_router_bridge.so
@@ -63,7 +63,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-14, windows-latest]
+        os: [macos-15, windows-latest]
     runs-on: ${{ matrix.os }}
     env:
       NAVTOOL_REQUIRE_NATIVE_TESTS: "1"
