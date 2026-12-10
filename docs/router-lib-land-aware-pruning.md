@@ -1,7 +1,7 @@
 # router-lib handoff: conservative coastal search pruning
 
-Status: original design requirements. The conservative implementation is being
-integrated through a carried router-lib patch; see
+Status: original design requirements. The conservative implementation is
+included in router-lib v0.6.1; see
 [implemented behavior and limitations](coastal-route-pruning.md).
 Certified disconnection, automatic land-guided seed construction and aggressive
 corridors are not part of the initial implementation.
